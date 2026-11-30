@@ -91,6 +91,11 @@ function main(subConfig = { proxies: [] }) {
         type: 'select',
         proxies: ['REJECT', 'DIRECT'],
       },
+      // {
+      //   name: 'Claude',
+      //   icon: cdn + 'selfhst/icons/svg/claude.svg',
+      //   type: 'select',
+      // },
       {
         name: 'AI',
         icon: cdn + 'selfhst/icons/svg/openai.svg',
@@ -98,14 +103,7 @@ function main(subConfig = { proxies: [] }) {
         // 'include-all': true,
         proxies: ['Proxy', 'Auto_AI'],
       },
-      // {
-      //   name: 'Claude',
-      //   icon: 'https://cdn.jsdelivr.net/gh/lobehub/lobe-icons@master/packages/static-png/light/claude-color.png',
-      //   type: 'url-test',
-      //   'include-all-providers': true,
-      //   url: 'https://claude.ai/api/auth/session',
-      //   'expected-status': 404,
-      // },
+
       // {
       //   name: 'OpenAI',
       //   icon: cdn + 'lobehub/lobe-icons@master/packages/static-png/light/openai.png',
@@ -236,6 +234,7 @@ function main(subConfig = { proxies: [] }) {
       // 'AND,((NETWORK,UDP),(GEOSITE,youtube)),Auto_UDP',
       // 'AND,((NETWORK,UDP),(PROCESS-NAME-WILDCARD,*youtube*)),REJECT',
 
+      'DOMAIN-SUFFIX,fucku.top,DIRECT',
       'DOMAIN-SUFFIX,pairdrop.net,DIRECT',
 
       // 'RULE-SET,applications,DIRECT',
@@ -557,7 +556,8 @@ function main(subConfig = { proxies: [] }) {
 
     config.rules.unshift(
       'SUB-RULE,(PROCESS-NAME,com.docker.backend.exe),docker',
-      'PROCESS-NAME,tailscaled.exe,DIRECT'
+      'PROCESS-NAME,tailscaled.exe,DIRECT',
+      'PROCESS-NAME,ChmlFrpLauncher.exe,DIRECT'
     );
   }
 
