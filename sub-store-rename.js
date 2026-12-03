@@ -111,8 +111,11 @@ function operator(proxies = [], targetPlatform, context) {
 
 function normalizedIsp(isp, country, city) {
   return isp
-    .replace(/.*腾讯.*/, 'Tencent')
     .replace(/(?=.*移动)(?=.*联通)(?=.*电信).*/, 'BGP')
+    .replace(/.*移动.*/, 'Mobile')
+    .replace(/.*联通.*/, 'Unicom')
+    .replace(/.*电信.*/, 'Telecom')
+    .replace(/.*腾讯.*/, 'Tencent')
     .replace(/.*Amazon.*/i, 'Amazon')
     .replace(/.*Cloudflare.*/i, 'Cloudflare')
     .replace(/.*Data Communication Business Group.*/i, 'HiNet')

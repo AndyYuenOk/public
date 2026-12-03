@@ -555,6 +555,7 @@ function main(subConfig = { proxies: [] }) {
     config['sub-rules'].docker = ['GEOSITE,docker,Proxy', 'GEOSITE,github,Proxy', 'MATCH,DIRECT'];
 
     config.rules.unshift(
+      'PROCESS-PATH-WILDCARD,C:\\Program Files\\XiugouTV\\*,DIRECT',
       'SUB-RULE,(PROCESS-NAME,com.docker.backend.exe),docker',
       'PROCESS-NAME,tailscaled.exe,DIRECT',
       'PROCESS-NAME,ChmlFrpLauncher.exe,DIRECT'
