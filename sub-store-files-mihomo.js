@@ -100,8 +100,9 @@ function main(subConfig = { proxies: [] }) {
         name: 'AI',
         icon: cdn + 'selfhst/icons/svg/openai.svg',
         type: 'select',
-        // 'include-all': true,
-        proxies: ['Proxy', 'Auto_AI'],
+        // proxies: ['Proxy', 'Auto_AI'],
+        'include-all': true,
+        filter: 'AI',
       },
 
       // {
@@ -259,8 +260,8 @@ function main(subConfig = { proxies: [] }) {
       'GEOSITE,geolocation-!cn,Proxy',
 
       // 'RULE-SET,google,DIRECT',
-      'AND,((GEOIP,telegram),(GEOIP,sg)),Auto_SG',
-      'GEOIP,telegram,Auto_US',
+      // 'AND,((GEOIP,telegram),(GEOIP,sg)),Auto_SG',
+      // 'GEOIP,telegram,Auto_US',
       // 'RULE-SET,apple,Apple',
       // 'RULE-SET,icloud,DIRECT',
 
@@ -471,14 +472,14 @@ function main(subConfig = { proxies: [] }) {
     autoSelectGroup,
     ...(isCollection ? [autoPrimaryGroup, autoBackupGroup] : []),
     ...airportGroups,
-    ...autoAreaGroups,
-    {
-      name: 'Auto_AI',
-      type: autoType,
-      // interval: getInterval(),
-      'include-all-providers': true,
-      filter: 'AI',
-    }
+    ...autoAreaGroups
+    // {
+    //   name: 'Auto_AI',
+    //   type: autoType,
+    //   // interval: getInterval(),
+    //   'include-all-providers': true,
+    //   filter: 'AI',
+    // }
   );
 
   config['proxy-groups'].forEach((group) => {
@@ -538,24 +539,23 @@ function main(subConfig = { proxies: [] }) {
   }
 
   if (isMobile) {
-    config.proxies.push({
-      name: 'Tailscale',
-      type: 'tailscale',
-      hostname: 'mihomo',
-      'auth-key': $arguments.tskey,
-      udp: true,
-    });
-    config.rules.unshift(
-      'DOMAIN-SUFFIX,ts.net,Tailscale',
-      'IP-CIDR,100.64.0.0/10,Tailscale,no-resolve',
-      'IP-CIDR6,fd7a:115c:a1e0::/48,Tailscale,no-resolve'
-    );
+    // config.proxies.push({
+    //   name: 'Tailscale',
+    //   type: 'tailscale',
+    //   hostname: 'mihomo',
+    //   'auth-key': $arguments.tskey,
+    //   udp: true,
+    // });
+    // config.rules.unshift(
+    //   'DOMAIN-SUFFIX,ts.net,Tailscale',
+    //   'IP-CIDR,100.64.0.0/10,Tailscale,no-resolve',
+    //   'IP-CIDR6,fd7a:115c:a1e0::/48,Tailscale,no-resolve'
+    // );
   } else {
     config['sub-rules'] ??= {};
     config['sub-rules'].docker = ['GEOSITE,docker,Proxy', 'GEOSITE,github,Proxy', 'MATCH,DIRECT'];
 
     config.rules.unshift(
-      'PROCESS-PATH-WILDCARD,C:\\Program Files\\XiugouTV\\*,DIRECT',
       'SUB-RULE,(PROCESS-NAME,com.docker.backend.exe),docker',
       'PROCESS-NAME,tailscaled.exe,DIRECT',
       'PROCESS-NAME,ChmlFrpLauncher.exe,DIRECT'
