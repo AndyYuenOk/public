@@ -116,6 +116,7 @@ function normalizedIsp(isp, country, city) {
     .replace(/.*联通.*/, 'Unicom')
     .replace(/.*电信.*/, 'Telecom')
     .replace(/.*腾讯.*/, 'Tencent')
+    .replace(/.*华为.*/, 'Huawei')
     .replace(/.*Amazon.*/i, 'Amazon')
     .replace(/.*Cloudflare.*/i, 'Cloudflare')
     .replace(/.*Data Communication Business Group.*/i, 'HiNet')

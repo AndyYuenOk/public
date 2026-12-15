@@ -502,7 +502,7 @@ function main(subConfig = { proxies: [] }) {
 
     if (group.type === 'smart') {
       group.uselightgbm = true;
-      group['prefer-asn'] = true;
+      // group['prefer-asn'] = true;
     }
 
     // if (isMobile && group['include-all']) {
